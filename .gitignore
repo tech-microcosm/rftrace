@@ -1,0 +1,76 @@
+# Python environments (WSL/Linux and Windows environments are kept separate and never committed)
+.venv/
+.venv-*/
+venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+
+# Native build trees
+build/
+build-*/
+cmake-build-*/
+*.o
+*.so
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.dll
+*.exe
+*.pyd
+*.ptx
+*.optixir
+*.spv
+
+# Downloaded third-party SDKs/binaries (fetched by documented scripts; licenses may forbid redistribution)
+third_party/downloads/
+
+# Generated outputs
+results/
+artifacts/
+*.nsys-rep
+*.ncu-rep
+*.qdrep
+
+# Large/raw data (provenance is documented in data/README.md once data is introduced)
+data/raw/
+data/processed/
+
+# Windows download metadata (NTFS alternate data streams surfaced by WSL)
+*:Zone.Identifier
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Credentials and local machine artifacts (never commit)
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+# Internal engineering standards (keep local, do not publish)
+master_rules.md
+protocols.md
+
+# Credentials and local machine artifacts (never commit)
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+
+# Generated report artifacts (keep local, do not commit)
+docs/reports/*.docx

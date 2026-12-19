@@ -1,0 +1,40 @@
+# GB-1 quick smoke configuration for Embree 4 (ADR-012, TOML).
+# Units: memory budgets in bytes; all scene geometry in metres.
+
+benchmark = "GB-1"
+description = "Quick smoke sweep on Embree 4 (small scenes + FP64 accuracy check)"
+
+[backend]
+name = "embree"
+
+[backend.options]
+build_quality = "medium"
+robust = true
+compact = false
+num_threads = 0  # 0 = all logical CPUs
+
+[run]
+scene_seed = 42
+ray_seed = 100
+warmup_runs = 3
+measured_runs = 10
+capture_probes = false
+
+[memory]
+ray_budget_bytes = 1073741824        # 1 GiB ray + hit buffer budget
+max_host_memory_bytes = 8589934592   # 8 GiB scene + BVH budget
+
+[accuracy]
+max_triangles = 10000
+max_rays = 10000
+
+[[groups]]
+name = "smoke_accuracy"
+scene_types = ["boxes", "city", "spheres", "soup"]
+triangle_counts = [1000]
+ray_types = ["coherent", "point_source", "incoherent"]
+ray_counts = [10000]
+queries = ["closest", "any"]
+packet_sizes = [1]
+coherent_hints = ["auto"]
+check_accuracy = true

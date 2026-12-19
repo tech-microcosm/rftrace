@@ -1,0 +1,81 @@
+# GB-1 Embree 4 CPU baseline configuration (M2 exit criterion, benchmarks/README.md).
+# Units: memory budgets in bytes; scene coordinates in metres; timing in seconds (steady_clock).
+# Covers every GB-1 workload axis:
+#   - Scene types: boxes, city, spheres, soup
+#   - Triangle counts N: 1e3, 1e4, 1e5, 1e6, 1e7 (1e7 guarded by max_host_memory_bytes)
+#   - Ray distributions: coherent, point_source, incoherent
+#   - Ray counts R: 1e4, 1e5, 1e6, 1e7 (batched under 1 GiB ray+hit budget)
+#   - Queries: closest, any
+#   - Accuracy vs FP64 reference on N <= 1e4, R = 1e4
+#   - Embree capability study: single-ray (packet_size=1) vs AVX2 8-wide packets (packet_size=8)
+
+benchmark = "GB-1"
+description = "M2 Embree 4.4.1 CPU baseline across scene types, N, R, ray coherence, queries, and packet width"
+
+[backend]
+name = "embree"
+
+[backend.options]
+build_quality = "medium"
+robust = true
+compact = false
+num_threads = 0  # 0 = all 16 logical CPUs on reference i7-13620H
+
+[run]
+scene_seed = 42
+ray_seed = 100
+warmup_runs = 3
+measured_runs = 10
+capture_probes = true  # full scripts/check_env.py --probes record (GB-1 A4)
+
+[memory]
+ray_budget_bytes = 1073741824        # 1 GiB ray + hit buffer budget
+max_host_memory_bytes = 8589934592   # 8 GiB scene + BVH budget (skip gracefully if exceeded)
+
+[accuracy]
+max_triangles = 10000
+max_rays = 10000
+
+[[groups]]
+name = "accuracy_small"
+scene_types = ["boxes", "city", "spheres", "soup"]
+triangle_counts = [1000, 10000]
+ray_types = ["coherent", "point_source", "incoherent"]
+ray_counts = [10000]
+queries = ["closest", "any"]
+packet_sizes = [1]
+coherent_hints = ["auto"]
+check_accuracy = true
+
+[[groups]]
+name = "scene_scaling"
+scene_types = ["boxes", "city", "spheres", "soup"]
+triangle_counts = [1000, 10000, 100000, 1000000, 10000000]
+ray_types = ["coherent", "point_source", "incoherent"]
+ray_counts = [1000000]
+queries = ["closest", "any"]
+packet_sizes = [1]
+coherent_hints = ["auto"]
+check_accuracy = false
+
+[[groups]]
+name = "ray_scaling"
+scene_types = ["city", "boxes"]
+triangle_counts = [100000]
+ray_types = ["coherent", "point_source", "incoherent"]
+ray_counts = [10000, 100000, 1000000, 10000000]
+queries = ["closest", "any"]
+packet_sizes = [1]
+coherent_hints = ["auto"]
+check_accuracy = false
+
+[[groups]]
+name = "packet_study"
+scene_types = ["city", "boxes", "spheres", "soup"]
+triangle_counts = [100000]
+ray_types = ["coherent", "point_source", "incoherent"]
+ray_counts = [1000000]
+queries = ["closest", "any"]
+packet_sizes = [1, 8]
+coherent_hints = ["auto"]
+check_accuracy = false

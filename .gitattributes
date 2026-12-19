@@ -1,0 +1,17 @@
+# Normalize line endings in the repository; Windows checkouts get LF for sources so that
+# scripts, CUDA/C++ sources, and shaders are byte-identical across tools.
+* text=auto eol=lf
+
+# Windows-native scripts need CRLF
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+*.ps1  text eol=crlf
+
+# Binary data
+*.png  binary
+*.jpg  binary
+*.pdf  binary
+*.npz  binary
+*.npy  binary
+*.zip  binary
+*.bin  binary

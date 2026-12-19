@@ -1,0 +1,70 @@
+{
+  "_comment": "Pinned third-party SDKs (ADR-008). Fetched by scripts/fetch_third_party.py into git-ignored third_party/downloads/. sha256 values are recorded on first fetch and enforced afterwards; never edit them to make a fetch pass.",
+  "packages": {
+    "embree": {
+      "version": "4.4.1",
+      "url": "https://github.com/RenderKit/embree/releases/download/v4.4.1/embree-4.4.1.x64.windows.zip",
+      "archive": "embree-4.4.1.x64.windows.zip",
+      "extract_dir": "embree-4.4.1",
+      "strip_components": 1,
+      "upstream_sha256": "5aa1fa3161a720f9c610b06c652b80f421cb2b1fe8221fdf92b74157336fdf8f",
+      "upstream_sha256_source": "GitHub release asset digest (api.github.com/repos/RenderKit/embree/releases/tags/v4.4.1)",
+      "sha256": "5aa1fa3161a720f9c610b06c652b80f421cb2b1fe8221fdf92b74157336fdf8f",
+      "license": "Apache-2.0 (Embree: share/doc/Embree_superbuild/LICENSE.txt). Bundled TBB/tbbmalloc DLLs: Apache-2.0 (third-party-programs-TBB.txt). Verified 2026-12-06 by reading the files.",
+      "license_files": {
+        "share/doc/Embree_superbuild/LICENSE.txt": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+        "share/doc/Embree_superbuild/third-party-programs-DPCPP.txt": "b380a1f21de07193e8dcdd7c6cadfb9c1452c9c99fa0b9c1f9fc26e55c5f41d1",
+        "share/doc/Embree_superbuild/third-party-programs-OIDN.txt": "402f9ef0b065f3b7cd6c6a47b7d9b87cc11eb720dbf85faabd661b871ca9d218",
+        "share/doc/Embree_superbuild/third-party-programs-oneAPI-DPCPP.txt": "7b426b4c0239718fffd2728c4b6b9004d6f468c41e9ad7fe9b8be098fa4361e6",
+        "share/doc/Embree_superbuild/third-party-programs-TBB.txt": "5af7527aeb727d865f1cfaf4c022c4927c0951e862aba79bb527cd03811b7e02",
+        "share/doc/Embree_superbuild/third-party-programs.txt": "b795d00dc67b893b963c155bd771bb039ab5bda59352ff1c3198a1d34929beb3"
+      }
+    },
+    "optix": {
+      "version": "9.1.0",
+      "url": "https://github.com/NVIDIA/optix-dev/archive/refs/tags/v9.1.0.zip",
+      "archive": "optix-dev-9.1.0.zip",
+      "extract_dir": "optix-9.1.0",
+      "strip_components": 1,
+      "upstream_sha256": null,
+      "upstream_sha256_source": "none published; GitHub tag archives are generated on demand (byte stability not guaranteed)",
+      "sha256": "1899c049bfe523755eade3aa24aa3dc975eb40d022160536aa32841f69ce3d08",
+      "license": "NVIDIA Software Developer Kits, Samples and Tools License Agreement (LICENSE.txt); per-file SPDX: optix_stubs.h and optix_function_table_definition.h BSD-3-Clause, other headers LicenseRef-NvidiaProprietary (license_info.txt). Not redistributable as source: keep in git-ignored downloads. Verified 2026-12-06 by reading the files.",
+      "license_files": {
+        "LICENSE.txt": "be14b34e78b0d05d110e0ff6f0e750466da1d054968946a4bd3c1a34d7387673",
+        "license_info.txt": "b6a984d04028bd71928d4103f4ac7a6e7083b805c2f7d2c18e4627baaa5c769d"
+      }
+    },
+    "vulkan_headers": {
+      "version": "1.4.370.0",
+      "url": "https://github.com/KhronosGroup/Vulkan-Headers/archive/refs/tags/vulkan-sdk-1.4.370.0.zip",
+      "archive": "vulkan-headers-1.4.370.0.zip",
+      "extract_dir": "vulkan-headers",
+      "strip_components": 1,
+      "upstream_sha256": null,
+      "upstream_sha256_source": "none published; GitHub tag archives are generated on demand",
+      "sha256": "fb72bd3129c0c6618b69e997c9bbd2fb5482fe056933beee256575c2ebde72c8",
+      "license": "Apache-2.0 (KhronosGroup/Vulkan-Headers LICENSE.md). Verified 2026-12-17.",
+      "license_files": {
+        "LICENSE.md": "95ad366d23fadf701d355bc45fb8b82ae2d700239471d35d41286ac3b08ff903"
+      }
+    },
+    "dxc": {
+      "version": "v1.10.2611 (dxc_2026_11_26)",
+      "url": "https://github.com/microsoft/DirectXShaderCompiler/releases/download/v1.10.2611/dxc_2026_11_26.zip",
+      "archive": "dxc_2026_11_26.zip",
+      "extract_dir": "dxc",
+      "strip_components": 0,
+      "upstream_sha256": "c3a3a2ae487b80907671eb2b141749a875fe316f50de228d1bf20eb96374f113",
+      "upstream_sha256_source": "GitHub release asset digest",
+      "sha256": "c3a3a2ae487b80907671eb2b141749a875fe316f50de228d1bf20eb96374f113",
+      "license": "LLVM-style Apache-2.0 (University of Illinois/NCSA + Apache-2.0); source: microsoft/DirectXShaderCompiler LICENSE.TXT. Release zip ships binaries only.",
+      "license_files": {
+        "inc/hlsl/LICENCE.txt": "f47b94fc51b04f4354a6c6f41fb84b0bd22a8ebfcde9f93c1b4d9abd7f6d14c2",
+        "LICENCE-MIT.txt": "903df5512f7d02609fed0c780a9b704f5a3eeb6e4d84ebe42a29845c81899a3c",
+        "LICENSE-LLVM.txt": "729615317e28dd03907e46f0fc3b5e88f7853cee61d1a1471d2749335516b46f",
+        "LICENSE-MS.txt": "734f72f239fe7b07b4c7203f294c1a7ce27095687278bab7e56d630d7c672963"
+      }
+    }
+  }
+}

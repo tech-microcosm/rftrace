@@ -1,0 +1,36 @@
+# GB-1 quick smoke configuration for Vulkan ray tracing (VK_KHR_ray_query, M5).
+# Units: memory budgets in bytes; all scene geometry in metres.
+
+benchmark = "GB-1"
+description = "Quick smoke sweep on Vulkan ray query (small scenes + FP64 accuracy check)"
+
+[backend]
+name = "vulkan"
+
+[backend.options]
+mode = "ray_query"
+max_rays_per_launch = 500000
+
+[run]
+scene_seed = 42
+ray_seed = 100
+warmup_runs = 3
+measured_runs = 10
+capture_probes = false
+
+[memory]
+ray_budget_bytes = 536870912         # 512 MiB ray + hit buffer budget
+max_host_memory_bytes = 8589934592   # 8 GiB host scene budget
+
+[accuracy]
+max_triangles = 10000
+max_rays = 10000
+
+[[groups]]
+name = "smoke"
+scene_types = ["boxes", "city", "spheres", "soup"]
+triangle_counts = [1000, 10000]
+ray_types = ["coherent", "point_source", "incoherent"]
+ray_counts = [10000]
+queries = ["closest", "any"]
+check_accuracy = true

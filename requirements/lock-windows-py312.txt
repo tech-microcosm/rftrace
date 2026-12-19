@@ -1,0 +1,28 @@
+# Exact environment lock for native Windows 11 x86_64, CPython 3.12.10 (ADR-005). Regenerate with:
+#   .venv\Scripts\python.exe -m pip freeze --exclude-editable > requirements\lock-windows-py312.txt
+# (then restore this header). pip itself (25.0.1, bundled with the venv) is not locked.
+colorama==0.4.6
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.69.1
+iniconfig==2.3.1
+kiwisolver==1.5.1
+lxml==6.2.1
+matplotlib==3.11.2
+nanobind==3.1.0
+narwhals==2.29.0
+numpy==2.5.5
+packaging==26.4
+pathspec==1.1.1
+pillow==13.0.0
+plotly==7.2.0
+pluggy==1.7.0
+Pygments==2.21.0
+pyparsing==3.3.3
+pytest==9.2.0
+python-dateutil==4.0.0
+python-docx==1.2.0
+ruff==0.17.6
+scikit_build_core==1.1.2
+typing_extensions==4.16.0
+tzdata==2026.6

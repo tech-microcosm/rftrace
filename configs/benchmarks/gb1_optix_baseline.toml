@@ -1,0 +1,63 @@
+# GB-1 NVIDIA OptiX 9.1 GPU baseline configuration (M3 exit criterion, benchmarks/README.md).
+# Units: memory budgets in bytes; scene coordinates in metres; traversal timing via cudaEventElapsedTime.
+# Covers every GB-1 workload axis:
+#   - Scene types: boxes, city, spheres, soup
+#   - Triangle counts N: 1e3, 1e4, 1e5, 1e6, 1e7 (1e7 guarded by CUDA free-VRAM check)
+#   - Ray distributions: coherent, point_source, incoherent
+#   - Ray counts R: 1e4, 1e5, 1e6, 1e7 (batched <= 500k rays/launch to stay well under 2 s WDDM TDR)
+#   - Queries: closest, any
+#   - Accuracy vs FP64 reference on N <= 1e4, R = 1e4
+
+benchmark = "GB-1"
+description = "M3 OptiX 9.1 GPU baseline across scene types, N, R, ray coherence, and queries"
+
+[backend]
+name = "optix"
+
+[backend.options]
+build_preference = "fast_trace"
+compact = true
+max_rays_per_launch = 500000         # <= 500k rays/launch for WDDM TDR safety
+ray_budget_bytes = 536870912         # 512 MiB GPU ray+hit staging budget
+
+[run]
+scene_seed = 42
+ray_seed = 100
+warmup_runs = 3
+measured_runs = 10
+capture_probes = true  # full scripts/check_env.py --probes record (GB-1 A4)
+
+[memory]
+ray_budget_bytes = 536870912         # 512 MiB ray + hit buffer budget
+max_host_memory_bytes = 8589934592   # 8 GiB host scene budget
+
+[accuracy]
+max_triangles = 10000
+max_rays = 10000
+
+[[groups]]
+name = "accuracy_small"
+scene_types = ["boxes", "city", "spheres", "soup"]
+triangle_counts = [1000, 10000]
+ray_types = ["coherent", "point_source", "incoherent"]
+ray_counts = [10000]
+queries = ["closest", "any"]
+check_accuracy = true
+
+[[groups]]
+name = "scene_scaling"
+scene_types = ["boxes", "city", "spheres", "soup"]
+triangle_counts = [1000, 10000, 100000, 1000000, 10000000]
+ray_types = ["coherent", "point_source", "incoherent"]
+ray_counts = [1000000]
+queries = ["closest", "any"]
+check_accuracy = false
+
+[[groups]]
+name = "ray_scaling"
+scene_types = ["city", "boxes"]
+triangle_counts = [100000]
+ray_types = ["coherent", "point_source", "incoherent"]
+ray_counts = [10000, 100000, 1000000, 10000000]
+queries = ["closest", "any"]
+check_accuracy = false

@@ -1,0 +1,38 @@
+# GB-1 quick smoke configuration for NVIDIA OptiX 9.1 (ADR-012, TOML).
+# Units: memory budgets in bytes; all scene geometry in metres.
+
+benchmark = "GB-1"
+description = "Quick smoke sweep on OptiX 9.1 (small scenes + FP64 accuracy check)"
+
+[backend]
+name = "optix"
+
+[backend.options]
+build_preference = "fast_trace"
+compact = true
+max_rays_per_launch = 500000
+ray_budget_bytes = 536870912
+
+[run]
+scene_seed = 42
+ray_seed = 100
+warmup_runs = 3
+measured_runs = 10
+capture_probes = false
+
+[memory]
+ray_budget_bytes = 536870912         # 512 MiB ray + hit buffer budget
+max_host_memory_bytes = 8589934592   # 8 GiB host scene budget
+
+[accuracy]
+max_triangles = 10000
+max_rays = 10000
+
+[[groups]]
+name = "smoke_accuracy"
+scene_types = ["boxes", "city", "spheres", "soup"]
+triangle_counts = [1000]
+ray_types = ["coherent", "point_source", "incoherent"]
+ray_counts = [10000]
+queries = ["closest", "any"]
+check_accuracy = true

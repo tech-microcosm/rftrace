@@ -1,0 +1,57 @@
+# GB-1 custom CUDA traversal baseline (M4). Covers both BVH sources (Embree export and GPU
+# median-split LBVH) with the per-ray megakernel scheduler, and compares against the FP64
+# reference (N <= 1e4) and Embree/OptiX. Units: bytes, metres.
+benchmark = "GB-1"
+description = "M4 custom CUDA per-ray traversal baseline: Embree BVH export vs GPU LBVH"
+
+[backend]
+name = "cuda"
+
+[backend.options]
+bvh_source = "embree"  # per-group runs override to "lbvh" where needed
+scheduler = "per_ray"
+leaf_size = 4
+max_rays_per_launch = 500000
+ray_budget_bytes = 536870912
+
+[run]
+scene_seed = 42
+ray_seed = 100
+warmup_runs = 3
+measured_runs = 10
+capture_probes = true
+
+[memory]
+ray_budget_bytes = 536870912
+max_host_memory_bytes = 8589934592
+
+[accuracy]
+max_triangles = 10000
+max_rays = 10000
+
+[[groups]]
+name = "accuracy_small"
+scene_types = ["boxes", "city", "spheres", "soup"]
+triangle_counts = [1000, 10000]
+ray_types = ["coherent", "point_source", "incoherent"]
+ray_counts = [10000]
+queries = ["closest", "any"]
+check_accuracy = true
+
+[[groups]]
+name = "scene_scaling"
+scene_types = ["boxes", "city", "spheres", "soup"]
+triangle_counts = [1000, 10000, 100000, 1000000, 10000000]
+ray_types = ["coherent", "point_source", "incoherent"]
+ray_counts = [1000000]
+queries = ["closest", "any"]
+check_accuracy = false
+
+[[groups]]
+name = "ray_scaling"
+scene_types = ["city", "boxes"]
+triangle_counts = [100000]
+ray_types = ["coherent", "point_source", "incoherent"]
+ray_counts = [10000, 100000, 1000000, 10000000]
+queries = ["closest", "any"]
+check_accuracy = false
